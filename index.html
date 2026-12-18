@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rajan Rank Retirement Plan Calculator</title>
-<meta name="claude:search" content="A simple retirement calculator in Gujarati and English for mutual fund investors. You enter your age, retirement age, monthly expense and savings, and it shows the retirement corpus you need and the monthly SIP to reach it. Clean green and white design with a light name watermark and a WhatsApp button to send your plan.">
+<meta name="claude:search" content="A simple retirement calculator in Gujarati and English for mutual fund investors. You enter your age, retirement age, monthly expense and savings, and it shows the retirement corpus you need and the monthly SIP to reach it. Clean green and white design with a light name watermark a WhatsApp button to send your plan, and service buttons for mutual funds, SIP, term, health, life, ULIP, pension and child plans.">
 <meta name="description" content="1 મિનિટમાં જાણો નિવૃત્તિ માટે કેટલી રકમ અને કેટલી SIP જોઈએ. Rajan Rank, મ્યુચ્યુઅલ ફંડ ડિસ્ટ્રિબ્યુટર, ARN-280145.">
 <meta property="og:title" content="Rajan Rank Retirement Plan Calculator">
 <meta property="og:description" content="60 વર્ષ પછી દર મહિને કેટલા પૈસા જોઈશે? 1 મિનિટમાં જાતે ચેક કરો.">
@@ -51,6 +51,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .exp{background:#ffd84d;color:#3a2a00;border-radius:18px;padding:16px 20px}.exp .k{font-size:16px;font-weight:600}.exp .v{font-size:clamp(30px,5.5vw,42px);font-weight:700;line-height:1.1}.exp .n{font-size:14px}
 .inc{background:rgba(255,255,255,.16);border-left:4px solid #ffd84d;border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.5}
 .lang{display:flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px}.lang button{min-height:40px;padding:4px 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px "Hind Vadodara",sans-serif;cursor:pointer}.lang button[aria-pressed=true]{background:var(--g);color:#fff}
+.svc{flex-basis:100%;border-top:1px solid #1f5a3d;padding-top:22px}
+.svc h2{margin:0;font-size:24px;line-height:1.2}
+.svc p{margin:2px 0 14px;opacity:.85}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.chips a{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;background:#0b3a25;border:1.5px solid #1f5a3d;color:#eafaf2;text-decoration:none;font-weight:600;font-size:16px;line-height:1.25}
+.chips a:hover{border-color:var(--g);background:#0e4a2f}
+.chips svg{flex:none;width:24px;height:24px;color:#5fe0a5}
 .out .s{font-size:15px;opacity:.95}
 .wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;background:#0b3a25;color:#fff;font:700 18px "Hind Vadodara",sans-serif;text-decoration:none}
 .wa svg{width:24px;height:24px}
@@ -120,10 +127,16 @@ footer p{margin:0 0 8px}
     <p data-k="call">WhatsApp / કૉલ: 96620 89386</p>
   </div>
   <a class="wa alt" id="wa2" href="https://wa.me/919662089386" target="_blank" rel="noopener" data-k="wa2">ફ્રી સલાહ માટે મેસેજ કરો</a>
+  <div class="svc">
+    <h2 data-k="svcH">મારી સેવાઓ</h2>
+    <p data-k="svcP">કોઈપણ સેવા પર ટૅપ કરો, WhatsApp પર તરત માહિતી મેળવો.</p>
+    <div class="chips" id="svc"></div>
+  </div>
 </div></section>
 </main>
 
 <footer class="band"><div class="wrap">
+  <p data-k="ins">વીમો એ વિનંતી (solicitation) નો વિષય છે. ખરીદતા પહેલાં પોલિસીની શરતો ધ્યાનથી વાંચો.</p>
   <p data-k="foot">ગણતરી ધારેલા વળતર (અંદાજિત) પર આધારિત છે, ગેરંટી નથી. મોંઘવારી 6%, નિવૃત્તિ પછી વળતર 7% અને 85 વર્ષની ઉંમર સુધી મોંઘવારી મુજબ વધતી માસિક આવક ધારેલ છે.</p>
   <p>Mutual fund investments are subject to market risks, read all scheme related documents carefully. Rajan Rank is an AMFI-registered Mutual Fund Distributor (ARN-280145).</p>
 </div></footer>
@@ -135,19 +148,48 @@ const $=i=>document.getElementById(i);
 $("wm").firstElementChild.innerHTML=Array(80).fill("<span>Rajan Rank</span>").join("");
 const fmt=v=>"₹"+(Math.round(Math.max(0,v)/100)*100).toLocaleString("en-IN");
 const T={
- gu:{sub:"મ્યુચ્યુઅલ ફંડ ડિસ્ટ્રિબ્યુટર · ARN-280145",h1:"નિવૃત્તિ માટે કેટલા પૈસા જોઈએ?",lead:"થોડી વિગતો ભરો, જવાબ તરત મળશે.",lAge:"તમારી ઉંમર",lRet:"નિવૃત્તિની ઉંમર",lExp:"આજનો માસિક ઘરખર્ચ (₹)",lSav:"અત્યાર સુધીની બચત (₹)",lRisk:"રોકાણનો પ્રકાર",r8:"સુરક્ષિત",r10:"સંતુલિત",r12:"વૃદ્ધિ",sipK:"આજથી દર મહિને SIP",wa1:"મારો પ્લાન WhatsApp પર મોકલો",call:"WhatsApp / કૉલ: 96620 89386",wa2:"ફ્રી સલાહ માટે મેસેજ કરો",foot:"ગણતરી ધારેલા વળતર (અંદાજિત) પર આધારિત છે, ગેરંટી નથી. મોંઘવારી 6%, નિવૃત્તિ પછી વળતર 7% અને 85 વર્ષની ઉંમર સુધી મોંઘવારી મુજબ વધતી માસિક આવક ધારેલ છે."},
- en:{sub:"Mutual Fund Distributor · ARN-280145",h1:"How much do you need to retire?",lead:"Fill in a few details and get your answer instantly.",lAge:"Your age",lRet:"Retirement age",lExp:"Monthly household expense today (₹)",lSav:"Savings so far (₹)",lRisk:"Investment style",r8:"Safe",r10:"Balanced",r12:"Growth",sipK:"Monthly SIP from today",wa1:"Send my plan on WhatsApp",call:"WhatsApp / Call: 96620 89386",wa2:"Message for free guidance",foot:"Calculations use assumed (illustrative) returns and are not guaranteed. Assumes 6% inflation, 7% return after retirement, and a monthly income rising with inflation until age 85."}
+ gu:{sub:"મ્યુચ્યુઅલ ફંડ ડિસ્ટ્રિબ્યુટર · ARN-280145",h1:"નિવૃત્તિ માટે કેટલા પૈસા જોઈએ?",lead:"થોડી વિગતો ભરો, જવાબ તરત મળશે.",lAge:"તમારી ઉંમર",lRet:"નિવૃત્તિની ઉંમર",lExp:"આજનો માસિક ઘરખર્ચ (₹)",lSav:"અત્યાર સુધીની બચત (₹)",lRisk:"રોકાણનો પ્રકાર",r8:"સુરક્ષિત",r10:"સંતુલિત",r12:"વૃદ્ધિ",sipK:"આજથી દર મહિને SIP",wa1:"મારો પ્લાન WhatsApp પર મોકલો",call:"WhatsApp / કૉલ: 96620 89386",wa2:"ફ્રી સલાહ માટે મેસેજ કરો",svcH:"મારી સેવાઓ",svcP:"કોઈપણ સેવા પર ટૅપ કરો, WhatsApp પર તરત માહિતી મેળવો.",ins:"વીમો એ વિનંતી (solicitation) નો વિષય છે. ખરીદતા પહેલાં પોલિસીની શરતો ધ્યાનથી વાંચો.",foot:"ગણતરી ધારેલા વળતર (અંદાજિત) પર આધારિત છે, ગેરંટી નથી. મોંઘવારી 6%, નિવૃત્તિ પછી વળતર 7% અને 85 વર્ષની ઉંમર સુધી મોંઘવારી મુજબ વધતી માસિક આવક ધારેલ છે."},
+ en:{sub:"Mutual Fund Distributor · ARN-280145",h1:"How much do you need to retire?",lead:"Fill in a few details and get your answer instantly.",lAge:"Your age",lRet:"Retirement age",lExp:"Monthly household expense today (₹)",lSav:"Savings so far (₹)",lRisk:"Investment style",r8:"Safe",r10:"Balanced",r12:"Growth",sipK:"Monthly SIP from today",wa1:"Send my plan on WhatsApp",call:"WhatsApp / Call: 96620 89386",wa2:"Message for free guidance",svcH:"My services",svcP:"Tap any service to get details instantly on WhatsApp.",ins:"Insurance is the subject matter of solicitation. Read policy terms carefully before buying.",foot:"Calculations use assumed (illustrative) returns and are not guaranteed. Assumes 6% inflation, 7% return after retirement, and a monthly income rising with inflation until age 85."}
 };
 let lang="gu";
 try{lang=location.hash==="#en"?"en":localStorage.getItem("lang")||"gu"}catch(e){}
 const en=()=>lang==="en";
 const big=v=>v>=1e7?"₹"+(v/1e7).toFixed(2)+(en()?" Cr":" કરોડ"):v>=1e5?"₹"+(v/1e5).toFixed(1)+(en()?" Lakh":" લાખ"):fmt(v);
+const IC={
+ chart:'<path d="M4 19h16M6 15l4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ coin:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 0 1 0 3h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ umb:'<path d="M3 12a9 9 0 0 1 18 0zM12 12v6a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ layers:'<path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ sun:'<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ tax:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+};
+const SVC=[
+ ["chart","મ્યુચ્યુઅલ ફંડ","Mutual Funds"],
+ ["coin","SIP 360","SIP 360"],
+ ["shield","ટર્મ પ્લાન","Term Plan"],
+ ["heart","હેલ્થ ઇન્સ્યોરન્સ","Health Insurance"],
+ ["umb","લાઇફ કવર","Life Cover"],
+ ["layers","ULIP પ્લાન","ULIP Plan"],
+ ["sun","પેન્શન પ્લાન","Pension Plan"],
+ ["cap","બાળકોનો શિક્ષણ પ્લાન","Child Education Plan"],
+ ["tax","ટેક્સ બચત (ELSS)","Tax Saving (ELSS)"]
+];
+function services(){
+ $("svc").innerHTML=SVC.map(([i,g,e])=>{
+  const nm=en()?e:g;
+  const msg=en()?`Hi Rajan, I'd like details about ${e}.`:`નમસ્તે રાજનભાઈ, મને ${g} વિશે માહિતી જોઈએ છે.`;
+  return `<a href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg><span>${nm}</span></a>`;
+ }).join("");
+}
 function setLang(l){
  lang=l;try{localStorage.setItem("lang",l)}catch(e){}
  document.documentElement.lang=l;
  document.querySelectorAll("[data-k]").forEach(e=>e.textContent=T[l][e.dataset.k]);
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
- render();
+ services();render();
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 const sf=(i,n)=>n<=0?0:((Math.pow(1+i,n)-1)/i)*(1+i);
