@@ -1,0 +1,11 @@
+src.mp4
+sep/
+frames/
+audio/*.wav
+analysis/*.mp4
+analysis/*.wav
+analysis/*.f32
+analysis/*.npy
+analysis/tx*.json
+render/3_pillars_reel_v1.mp4
+render/video_only.mp4
