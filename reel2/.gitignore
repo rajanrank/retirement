@@ -1,0 +1,10 @@
+src.mp4
+sep/
+frames/
+audio/*.wav
+analysis/*.mp4
+analysis/*.wav
+analysis/*.f32
+analysis/tx*.json
+analysis/__pycache__/
+render/video_only.mp4
